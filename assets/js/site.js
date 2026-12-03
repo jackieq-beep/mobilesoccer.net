@@ -1,3 +1,5 @@
+window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function () { dataLayer.push(arguments); };
 (function () {
   // Cookie choice
   var box = document.querySelector("[data-cookies]");

@@ -1,15 +1,271 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.mobilesoccer.net/</loc>
-    <lastmod>2026-10-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/ja/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/zh/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/es/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/pt/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/ar/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/games.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/games.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/games.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/games.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/games.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/games.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/ja/games.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/games.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/games.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/games.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/games.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/games.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/zh/games.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/games.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/games.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/games.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/games.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/games.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/es/games.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/games.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/games.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/games.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/games.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/games.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/pt/games.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/games.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/games.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/games.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/games.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/games.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/ar/games.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/games.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/games.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/games.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/games.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/games.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/games.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/advertising.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/advertising.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/ja/advertising.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/advertising.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/zh/advertising.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/advertising.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/es/advertising.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/advertising.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/pt/advertising.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/advertising.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/ar/advertising.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/advertising.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/advertising.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/partnerships.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/partnerships.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/ja/partnerships.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/partnerships.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/zh/partnerships.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/partnerships.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/es/partnerships.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/partnerships.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/pt/partnerships.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/partnerships.html"/>
+  </url>
+  <url>
+    <loc>https://www.mobilesoccer.net/ar/partnerships.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.mobilesoccer.net/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.mobilesoccer.net/ja/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.mobilesoccer.net/zh/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.mobilesoccer.net/es/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.mobilesoccer.net/pt/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.mobilesoccer.net/ar/partnerships.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.mobilesoccer.net/partnerships.html"/>
   </url>
   <url>
     <loc>https://www.mobilesoccer.net/privacy.html</loc>
-    <lastmod>2026-10-12</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>

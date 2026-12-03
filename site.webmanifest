@@ -4,8 +4,8 @@
   "description": "In-game advertising and sponsorship for mobile soccer games.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0F1A2B",
+  "background_color": "#0B1730",
+  "theme_color": "#0B1730",
   "icons": [
     {
       "src": "assets/images/icon-192.png",

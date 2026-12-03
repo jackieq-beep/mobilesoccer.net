@@ -23,4 +23,7 @@ M = {
     '45af4e77efd1c7ebb74f6f7c7143b7d8': (None, 'branded-game-mode.webp', None),
     '60bd8d6c654cafdceb7166f5ae2a9d61': (None, 'stadium-naming-card.webp', None),
     'f783ae8315233ec8da9cb0c6263aa271': (None, 'career-sponsorship.webp', None),
+    'db4e4105f8fc6213ea55cc98025b8a10': (None, 'fl27-stadium.webp', None),
+    '08d85cdc41fe4fd74324464469c4bb67': (None, 'fmt-integration.webp', None),
+    '233eb95f4ecbe681838183b9589803a3': (None, 'why-lean-in-attention.webp', None),
 }

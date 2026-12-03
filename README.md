@@ -1,11 +1,10 @@
-# Sports Games Media — Havas-inspired single page
+# mobilesoccer.net
 
-This version shifts to a clean, editorial agency style inspired by large media networks:
-- White background, big headline, strong section structure
-- Work tiles, services blocks, clients grid, contact section
-- SEO meta + OG/Twitter + JSON-LD
-- robots.txt + sitemap.xml
+Mobile Soccer Media's brand-partnerships site, served by GitHub Pages at www.mobilesoccer.net (see `CNAME`). Anything merged into `main` goes live.
 
-Update domain/email as needed inside index.html.
+Pages: `index.html` (Home), `games.html`, `advertising.html`, `partnerships.html`, `privacy.html`.
+Shared files: `assets/css/site.css`, `assets/js/site.js`, `assets/images/`.
 
-Generated: 2026-01-15
+Analytics: paste the GA4 Measurement ID into `assets/js/analytics.js`. It only runs after a visitor accepts cookies.
+
+Design source: the "Mobile Soccer Media homepage redesign" canvas in Claude.

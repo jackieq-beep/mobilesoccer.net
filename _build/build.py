@@ -65,7 +65,7 @@ def classes_for(style):
         v = m.group(1)
         c.append('g%d' % (4 if 'repeat(4' in v else v.count('1fr')))
     fs = px(style, 'font-size')
-    if fs in (56, 40, 26):
+    if fs in (56, 52, 44, 40, 32, 26):
         c.append('f%d' % fs)
     if 'background: #C6F432; color: #0B1730; padding: 56px 80px' in style:
         c += ['band', 'bleed']
@@ -89,7 +89,8 @@ def classes_for(style):
 
 
 FONT_VARS = [
-    (r"font-family: 'Chakra Petch', sans-serif", 'font-family: var(--fh)'),
+    (r"font-family: 'Unbounded', sans-serif", 'font-family: var(--fh)'),
+    (r"font-family: 'Chakra Petch', sans-serif", 'font-family: var(--fl)'),
     (r'font-family: Inter, system-ui, sans-serif', 'font-family: var(--fb)'),
     (r'font-family: Inter, sans-serif', 'font-family: var(--fb)'),
     (r'font-family: Caveat, cursive', 'font-family: var(--fn)'),
@@ -127,7 +128,7 @@ def convert(src):
     for a, b in FONT_VARS:
         body = body.replace(a, b)
     # SVG presentation attributes for fonts -> style, so they can use the variables too
-    body = body.replace('font-family="Chakra Petch, sans-serif"', 'style="font-family: var(--fh)"')
+    body = body.replace('font-family="Chakra Petch, sans-serif"', 'style="font-family: var(--fl)"')
     body = body.replace('font-family="Inter, sans-serif"', 'style="font-family: var(--fb)"')
     # `inset: 0` is not understood by older Safari: spell it out
     body = body.replace('inset: 0', 'top: 0; right: 0; bottom: 0; left: 0')
@@ -241,7 +242,7 @@ def head(lang, fname, title, desc, body_extra=''):
     alts = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (v[1], SITE, url(k, fname)) for k, v in LANGS.items())
     alts += '<link rel="alternate" hreflang="x-default" href="%s%s">\n' % (SITE, url('en', fname))
     ogalt = ''.join('<meta property="og:locale:alternate" content="%s">\n' % v[2] for k, v in LANGS.items() if k != lang)
-    pre = ['chakra-petch-latin-600-normal.woff2', 'inter-latin-400-normal.woff2']
+    pre = ['unbounded-latin-800-normal.woff2', 'inter-latin-400-normal.woff2']
     if lang == 'ar':
         pre = ['noto-kufi-arabic-arabic-600-normal.woff2', 'noto-kufi-arabic-arabic-400-normal.woff2']
     preload = ''.join('<link rel="preload" href="/assets/fonts/%s" as="font" type="font/woff2" crossorigin>\n' % f for f in pre)

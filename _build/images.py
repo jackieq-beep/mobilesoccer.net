@@ -12,7 +12,7 @@ M = {
     'a0275c76b56473e70737b6dcd7dc0ed3': (None, 'soccer-superstar-gameplay.webp', None),
     '9f43cd579904904a28cf7af82ac6342b': (None, 'soccer-superstar-award-ceremony.webp', None),
     '1f7301b0023e3ecedfa222be1754fca8': (None, 'top-football-manager-match.webp', None),
-    'b6ebfe3b8c9f6dcba4bfd88ac89e80a8': (None, 'goal-celebration-pitchside-boards.webp', None),
+    '28d51b9af0cd89807a23a20805cc4b34': (None, 'goal-celebration-pitchside-boards.webp', None),
     '5b03d82c5d33a2fdfbac4ce68e69de4c': (None, 'penalty-peak-attention.webp', None),
     'ac5eb1e78e97aad310e4233830aba614': (None, 'sponsored-transition-screen.webp', None),
     '3e579bd88f113d3e44c0fb532722e8bf': (None, 'example-brand-pitchside-board.webp', None),

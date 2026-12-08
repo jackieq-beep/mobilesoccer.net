@@ -10,7 +10,7 @@ M = {
     '82ee8d56b706e12496409ad4094d6ae0': (None, 'sponsored-challenge-menu.webp', None),
     '8a53d89a0f26f842eb6013a971fa0b52': (None, 'football-league-2027-home-screen.webp', None),
     'a0275c76b56473e70737b6dcd7dc0ed3': (None, 'soccer-superstar-gameplay.webp', None),
-    '9f43cd579904904a28cf7af82ac6342b': (None, 'soccer-superstar-award-ceremony.webp', None),
+    '07bfacd9b6e11b8947dc99842d9ef511': (None, 'soccer-superstar-award-ceremony.webp', None),
     '1f7301b0023e3ecedfa222be1754fca8': (None, 'top-football-manager-match.webp', None),
     '28d51b9af0cd89807a23a20805cc4b34': (None, 'goal-celebration-pitchside-boards.webp', None),
     '5b03d82c5d33a2fdfbac4ce68e69de4c': (None, 'penalty-peak-attention.webp', None),

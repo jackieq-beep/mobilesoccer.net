@@ -25,7 +25,7 @@ LANGS = {  # code: (folder prefix, html lang / hreflang, og locale, dir, short l
 }
 PAGES = [  # file, source, title, description
     ('index.html', 'StyleO.dc.html',
-     'Mobile Soccer Media | In-game advertising and brand partnerships in mobile football games',
+     'Mobile Soccer Media | In-game advertising in football games',
      'Connect with 100 million monthly active players through in-game media, sponsorships and brand partnerships across Football League, Soccer Superstar and Top Football Manager.'),
     ('games.html', 'OurGames.dc.html', 'Our games | Mobile Soccer Media',
      'Football League 2027, Soccer Superstar and Top Football Manager: three mobile football games where brands appear on the boards, the kits, the stadiums and the trophies.'),
@@ -248,21 +248,38 @@ def head(lang, fname, title, desc, body_extra=''):
     preload = ''.join('<link rel="preload" href="/assets/fonts/%s" as="font" type="font/woff2" crossorigin>\n' % f for f in pre)
     if fname == 'index.html':
         preload += '<link rel="preload" as="image" href="/assets/images/home-hero-penalty.webp" imagesrcset="/assets/images/home-hero-penalty-800.webp 800w, /assets/images/home-hero-penalty.webp 1600w" imagesizes="(max-width: 900px) 100vw, 760px" fetchpriority="high">\n'
-    ld = ''
-    if fname == 'index.html':
-        ld = '<script type="application/ld+json">%s</script>\n' % json.dumps({
-            "@context": "https://schema.org",
-            "@graph": [
-                {"@type": "Organization", "@id": SITE + "/#org", "name": "Mobile Soccer Media", "alternateName": "Mobile Soccer",
-                 "url": SITE + "/", "logo": SITE + "/assets/images/mobile-soccer-logo.png",
-                 "email": "jqiang@mobilesoccer.net",
-                 "address": {"@type": "PostalAddress", "streetAddress": "1232 Venture Drive #11-31, Vision Exchange",
-                             "addressLocality": "Singapore", "postalCode": "608526", "addressCountry": "SG"},
-                 "sameAs": ["https://www.footballleaguegame.com", "https://www.simface.com"]},
-                {"@type": "WebSite", "@id": SITE + "/#website", "name": "Mobile Soccer Media", "url": SITE + "/",
-                 "inLanguage": [v[1] for v in LANGS.values()], "publisher": {"@id": SITE + "/#org"}},
-                {"@type": "WebPage", "url": canon, "name": title, "description": desc, "inLanguage": code,
-                 "isPartOf": {"@id": SITE + "/#website"}}]}, ensure_ascii=False)
+    # Structured data on every page: who we are, what the site is, what this page is, and
+    # (on the games page) the three games as products of the organization.
+    org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Mobile Soccer Media", "alternateName": ["Mobile Soccer", "Mobile Soccer Pte. Ltd."],
+           "legalName": "Mobile Soccer Pte. Ltd.", "description": "In-game advertising, sponsorships and brand partnerships inside mobile football games: Football League, Soccer Superstar and Top Football Manager.",
+           "url": SITE + "/", "logo": SITE + "/assets/images/mobile-soccer-logo.png",
+           "email": "jqiang@mobilesoccer.net", "areaServed": "Worldwide",
+           "knowsAbout": ["in-game advertising", "mobile game sponsorship", "brand partnerships", "football games", "pitchside advertising", "kit sponsorship", "stadium naming"],
+           "address": {"@type": "PostalAddress", "streetAddress": "1232 Venture Drive #11-31, Vision Exchange",
+                       "addressLocality": "Singapore", "postalCode": "608526", "addressCountry": "SG"},
+           "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "jqiang@mobilesoccer.net", "availableLanguage": ["English", "Japanese", "Chinese", "Spanish", "Portuguese", "Arabic"]},
+           "sameAs": ["https://www.footballleaguegame.com", "https://www.simface.com"]}
+    crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + LANGS[lang][0]}]
+    if fname != 'index.html':
+        crumbs.append({"@type": "ListItem", "position": 2, "name": title.split(' | ')[0], "item": canon})
+    graph = [org,
+             {"@type": "WebSite", "@id": SITE + "/#website", "name": "Mobile Soccer Media", "url": SITE + "/",
+              "inLanguage": [v[1] for v in LANGS.values()], "publisher": {"@id": SITE + "/#org"}},
+             {"@type": "WebPage", "@id": canon, "url": canon, "name": title, "description": desc, "inLanguage": code,
+              "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#org"},
+              "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": crumbs}}]
+    if fname == 'games.html':
+        graph.append({"@type": "ItemList", "name": "Mobile Soccer games", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "item": {"@type": "VideoGame", "name": "Football League 2027", "alternateName": "FL27", "url": "https://www.footballleaguegame.com/", "genre": "Sports", "applicationCategory": "GameApplication", "operatingSystem": "Android, iOS", "publisher": {"@id": SITE + "/#org"}}},
+            {"@type": "ListItem", "position": 2, "item": {"@type": "VideoGame", "name": "Soccer Superstar", "url": "https://www.simface.com/", "genre": "Sports", "applicationCategory": "GameApplication", "operatingSystem": "Android, iOS", "publisher": {"@id": SITE + "/#org"}}},
+            {"@type": "ListItem", "position": 3, "item": {"@type": "VideoGame", "name": "Top Football Manager", "genre": "Sports", "applicationCategory": "GameApplication", "operatingSystem": "Android, iOS", "publisher": {"@id": SITE + "/#org"}}}]})
+    if fname in ('advertising.html', 'partnerships.html'):
+        graph.append({"@type": "Service", "name": "In-game advertising and brand partnerships in mobile football games", "serviceType": "In-game advertising",
+                      "provider": {"@id": SITE + "/#org"}, "areaServed": "Worldwide", "url": canon,
+                      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Formats", "itemListElement": [
+                          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in
+                          ["Pitchside boards", "Stadium screens", "Match sponsorship", "Player of the Match sponsorship", "Sponsored kits", "Stadium naming", "Career sponsorship", "Branded game mode", "Banners, interstitials and rewarded video"]]}})
+    ld = '<script type="application/ld+json">%s</script>\n' % json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     return f'''<!doctype html>
 <html lang="{code}" dir="{d}">
 <head>

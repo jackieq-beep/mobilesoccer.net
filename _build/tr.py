@@ -2,12 +2,12 @@
 # Brand names, numbers, addresses and emails are not listed and stay as they are.
 ROWS = [
 # ---- page titles and descriptions
-("Mobile Soccer Media | In-game advertising and brand partnerships in mobile football games",
- "Mobile Soccer Media | モバイルサッカーゲームのインゲーム広告とブランドパートナーシップ",
- "Mobile Soccer Media | 移动足球游戏内广告与品牌合作",
- "Mobile Soccer Media | Publicidad in-game y alianzas de marca en juegos de fútbol para celulares",
- "Mobile Soccer Media | Publicidade in-game e parcerias de marca em jogos de futebol para celular",
- "Mobile Soccer Media | الإعلان داخل الألعاب والشراكات مع العلامات التجارية في ألعاب كرة القدم على الهاتف"),
+("Mobile Soccer Media | In-game advertising in football games",
+ "Mobile Soccer Media | サッカーゲームのインゲーム広告",
+ "Mobile Soccer Media | 足球游戏内广告",
+ "Mobile Soccer Media | Publicidad in-game en juegos de fútbol",
+ "Mobile Soccer Media | Publicidade in-game em jogos de futebol",
+ "Mobile Soccer Media | الإعلان داخل ألعاب كرة القدم"),
 ("Connect with 100 million monthly active players through in-game media, sponsorships and brand partnerships across Football League, Soccer Superstar and Top Football Manager.",
  "Football League、Soccer Superstar、Top Football Managerで、インゲームメディア、スポンサーシップ、ブランドパートナーシップを通じて月間1億人のアクティブプレイヤーにリーチ。",
  "通过游戏内媒体、赞助和品牌合作，在 Football League、Soccer Superstar 和 Top Football Manager 中触达每月 1 亿活跃玩家。",

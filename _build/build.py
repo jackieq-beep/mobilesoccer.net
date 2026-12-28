@@ -124,7 +124,7 @@ def accent(body, lang):
             if lang == 'zh':
                 a = a.replace('你', '您')
             if text.endswith(a):
-                return '%s%s<span style="color: #FFD60A">%s</span>%s' % (m.group(1), text[:-len(a)], a, m.group(3))
+                return '%s%s<span style="display: inline-block; text-wrap: balance; color: #FFD60A">%s</span>%s' % (m.group(1), text[:-len(a)], a, m.group(3))
         return m.group(0)
     return re.sub(r'(<h1[^>]*>)([^<]+)(</h1>)', h1, body)
 
@@ -289,8 +289,8 @@ def build_privacy():
     foot = foot.replace('href="#contact"', 'href="mailto:jqiang@mobilesoccer.net"')
     foot = foot.replace('<a href="/privacy.html">Privacy</a>', '<a href="/privacy.html" aria-current="page">Privacy</a>')
     body = ('<main class="page" id="main">\n' + hdr +
-            '<div class="legal" style="padding: 40px 5% 80px; max-width: 760px">' + main +
-            '<p><a href="#" data-cookie-settings>Cookie settings</a></p></div>\n' + foot + '</main>')
+            '<div class="legal" style="padding: 40px max(5%, calc(50% - 590px)) 80px"><div style="max-width: 760px">' + main +
+            '<p><a href="#" data-cookie-settings>Cookie settings</a></p></div></div>\n' + foot + '</main>')
     h = head('en', 'privacy.html', 'Privacy policy | Mobile Soccer Media',
              'Privacy policy for Mobile Soccer Media. Learn how we collect, use, and protect personal information.')
     # the privacy policy is English only
@@ -306,7 +306,7 @@ def build_404():
     links = ''.join('<a class="ab" href="%s" hreflang="%s" lang="%s" style="color: #FFFFFF; text-decoration: none; font-family: var(--fh); font-weight: 600; font-size: 22px">%s</a>' % (
         v[0], v[1], v[1], v[5]) for k, v in LANGS.items())
     body = ('<main class="page" id="main">\n' + hdr +
-            '<div style="padding: 80px 5% 120px; display: flex; flex-direction: column; gap: 20px">'
+            '<div style="padding: 80px max(5%, calc(50% - 590px)) 120px; display: flex; flex-direction: column; gap: 20px">'
             '<p style="margin: 0; align-self: flex-start; background: #FFD60A; color: #0A0A0C; padding: 6px 12px; font-family: var(--fh); font-weight: 600; font-size: 18px">404</p>'
             '<h1 style="margin: 0; font-family: var(--fh); font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 1">Offside. This page isn&#8217;t here.</h1>'
             '<p style="margin: 0; color: #D0D0D6">Head back to the home page in your language:</p>'

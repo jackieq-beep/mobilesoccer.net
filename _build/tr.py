@@ -269,9 +269,9 @@ LANGS = ['ja', 'zh', 'es', 'pt', 'ar']
 
 # The closing words of each page's main heading, shown in the accent colour: en, ja, zh, es, pt, ar
 ACCENT = [
-    ("football fans.", "サッカーファンとブランドをつなぐ。", "足球迷。", "aficionados al fútbol.", "fãs de futebol.", "عشاق كرة القدم."),
+    ("football fans.", "ブランドをつなぐ。", "足球迷。", "aficionados al fútbol.", "fãs de futebol.", "عشاق كرة القدم."),
     ("plays here.", "ここでプレーする。", "在这里踢球。", "juega aquí.", "joga aqui.", "يلعب هنا."),
-    ("Not served as ads.", "プレイヤーが夢中になる瞬間としてデザインする。", "而是设计让玩家投入的时刻。", "No servidos como anuncios.", "Não exibidos como anúncios.", "لا كإعلانات عابرة."),
+    ("Not served as ads.", "デザインする。", "投入的时刻。", "No servidos como anuncios.", "Não exibidos como anúncios.", "لا كإعلانات عابرة."),
     ("Greater possibilities.", "可能性が広がる。", "更多可能。", "Más posibilidades.", "Mais possibilidades.", "إمكانات أكبر."),
 ]
 

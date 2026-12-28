@@ -10,7 +10,7 @@ English at the root, plus `/ja/` Japanese, `/zh/` Simplified Chinese, `/es/` Spa
 
 ## Editing
 The pages are generated. Don't edit the HTML by hand:
-- English text and layout: `_build/canvas/*.dc.html` (exported from the "Mobile Soccer Media homepage redesign" design canvas in Claude)
+- English text and layout: `_build/canvas/*.dc.html` (the Broadcast design; the same four pages are the "B" artboards on the "Mobile Soccer Media site: three new directions" design canvas in Claude). Layout is fluid and written inline; classes such as `hdr`, `nav-links`, `hero`, `band`, `foot` and `ab` are set in these files.
 - Translations: `_build/tr.py`
 - Styles: `assets/css/site.css` (inlined into every page at build time)
 

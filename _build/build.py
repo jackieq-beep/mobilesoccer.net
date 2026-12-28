@@ -43,57 +43,9 @@ def url(lang, fname):
     return p if fname == 'index.html' else p + fname
 
 
-def px(s, prop):
-    m = re.search(r'(?:^|;)\s*' + prop + r':\s*(\d+)px', s)
-    return int(m.group(1)) if m else None
-
-
-def classes_for(style):
-    c = []
-    if re.search(r'padding: \S+ 80px', style):
-        c.append('px')
-    if 'display: flex' in style and 'flex-direction: column' not in style:
-        g = px(style, 'gap')
-        if style.startswith('display: flex; justify-content: space-between; align-items: center; padding: 32px 80px'):
-            c.append('hdr')
-        elif style.startswith('display: flex; gap: 16px; flex-shrink: 0'):
-            c.append('pair')
-        elif g and g >= 24:
-            c.append('row')
-    m = re.search(r'grid-template-columns: ([^;]+)', style)
-    if m:
-        v = m.group(1)
-        c.append('g%d' % (4 if 'repeat(4' in v else v.count('1fr')))
-    fs = px(style, 'font-size')
-    if fs in (56, 52, 44, 40, 32, 26):
-        c.append('f%d' % fs)
-    if 'background: #C6F432; color: #0B1730; padding: 56px 80px' in style:
-        c += ['band', 'bleed']
-    if 'background: #060E1F; padding: 72px 80px' in style:
-        c.append('bleed')
-    if style.startswith('flex: 1; padding: 40px 80px'):
-        c.append('foot')
-    if style.startswith('position: relative; height: 800px'):
-        c.append('hero')
-    if style.startswith('position: relative; width: 1040px; height: 500px'):
-        c.append('map')
-    if style.startswith('display: flex; gap: 32px; font-size: 15px; font-weight: 500'):
-        c.append('nav-links')
-    if style.startswith('display: flex; gap: 28px') and len(style) < 30:
-        c.append('foot-links')
-    if 'nav-links' in c or 'foot-links' in c:
-        c = [x for x in c if x != 'row']
-    if style.startswith('flex: 1.15; background: #FFFFFF'):
-        c.append('sheet')
-    return c
-
-
 FONT_VARS = [
-    (r"font-family: 'Unbounded', sans-serif", 'font-family: var(--fh)'),
-    (r"font-family: 'Chakra Petch', sans-serif", 'font-family: var(--fl)'),
-    (r'font-family: Inter, system-ui, sans-serif', 'font-family: var(--fb)'),
-    (r'font-family: Inter, sans-serif', 'font-family: var(--fb)'),
-    (r'font-family: Caveat, cursive', 'font-family: var(--fn)'),
+    (r"font-family: 'Barlow Condensed', sans-serif", 'font-family: var(--fh)'),
+    (r'font-family: Barlow, sans-serif', 'font-family: var(--fb)'),
 ]
 
 
@@ -119,7 +71,7 @@ def css():
 
 
 def convert(src):
-    """Design canvas file -> English page body with classes, fonts as variables, root paths."""
+    """Design canvas file -> English page body: root paths, fonts as variables, picture sizes."""
     s = open(os.path.join(MS, src)).read()
     body = s.split('</helmet>', 1)[1].split('</x-dc>', 1)[0].strip()
     for k, v in IMG.items():
@@ -127,71 +79,54 @@ def convert(src):
     assert '/_blob/' not in body, src
     for a, b in FONT_VARS:
         body = body.replace(a, b)
-    # SVG presentation attributes for fonts -> style, so they can use the variables too
-    body = body.replace('font-family="Chakra Petch, sans-serif"', 'style="font-family: var(--fl)"')
-    body = body.replace('font-family="Inter, sans-serif"', 'style="font-family: var(--fb)"')
     # `inset: 0` is not understood by older Safari: spell it out
     body = body.replace('inset: 0', 'top: 0; right: 0; bottom: 0; left: 0')
-    body = re.sub(r'^<div style="width: 1200px; height: \d+px;[^"]*">', '<main class="page" id="main">', body)
+    body = re.sub(r'^<div style="background: #0A0A0C;[^"]*">', '<main class="page" id="main">', body)
+    assert body.startswith('<main'), src
     body = body[:body.rfind('</div>')] + '</main>'
-
-    def fix_tag(m):
-        tag, attrs = m.group(1), m.group(2)
-        sm = re.search(r' style="([^"]*)"', attrs)
-        if not sm:
-            return m.group(0)
-        style = sm.group(1)
-        cls = classes_for(style)
-        extra = ''
-        if tag == 'img':
-            w, h = px(style, 'width'), px(style, 'height')
-            if w and h:
-                attrs = attrs.replace(sm.group(0), ' style="%s; aspect-ratio: %d / %d; max-width: 100%%"' % (style, w, h))
-                cls.append('fw')
-            src = re.search(r'src="([^"]+)"', attrs).group(1)
-            small = os.path.basename(src).replace('.webp', '-800.webp')
-            if small in SMALL:
-                from PIL import Image
-                big_w = Image.open(OUT + src).width
-                if w:
-                    sizes = '(max-width: 900px) 100vw, %dpx' % w
-                else:  # pictures that fill a grid cell
-                    sizes = '(max-width: 700px) 100vw, 520px'
-                extra = ' srcset="%s 800w, %s %dw" sizes="%s"' % (src.replace('.webp', '-800.webp'), src, big_w, sizes)
-        if tag == 'img' and ' width="' not in attrs:
-            iw, ih = intrinsic(re.search(r'src="([^"]+)"', attrs).group(1))
-            w, h = px(style, 'width'), px(style, 'height')
-            if w and h:
-                iw, ih = w, h
-            elif h and 'width: auto' in style:
-                iw, ih = round(h * iw / ih), h
-            attrs += ' width="%d" height="%d"' % (iw, ih)
-        if tag == 'svg' and 'width="500" height="580"' in attrs:
-            cls.append('stad')
-        if 'band' in cls:
-            attrs = ' id="contact"' + re.sub(r' id="[^"]*"', '', attrs)
-        if not cls and not extra and attrs == m.group(2):
-            return m.group(0)
-        if cls:
-            attrs = ' class="%s"' % ' '.join(cls) + attrs
-        return '<%s%s%s>' % (tag, attrs, extra)
-
-    body = re.sub(r'<(div|img|svg|p|h1|h2|span|a|ul)((?:\s[^>]*)?)>', fix_tag, body)
-    body = body.replace('<a href="#o" class="ab"', '<a href="#contact" class="ab"', 1)
-    body = body.replace('<a href="#o" class="ab"', '<a href="advertising.html" class="ab"', 1)
-    # hero picture loads first; everything else waits until it is near the screen
     n = [0]
 
-    def load(m):
-        n[0] += 1
+    def img(m):
         tag = m.group(0)
-        if 'home-hero-penalty' in tag:
+        n[0] += 1
+        src_ = re.search(r'src="([^"]+)"', tag).group(1)
+        style = re.search(r'style="([^"]*)"', tag).group(1)
+        iw, ih = intrinsic(src_)
+        hm = re.search(r'(?:^|; )height: (\d+)px', style)
+        if hm and 'width: auto' in style:
+            iw, ih = round(int(hm.group(1)) * iw / ih), int(hm.group(1))
+        extra = ' width="%d" height="%d"' % (iw, ih)
+        small = os.path.basename(src_).replace('.webp', '-800.webp')
+        if small in SMALL:
+            from PIL import Image
+            big_w = Image.open(OUT + src_).width
+            full = 'position: absolute' in style or 'aspect-ratio: 16 / 7' in style
+            sizes = '100vw' if full else '(max-width: 700px) 100vw, 600px'
+            extra += ' srcset="%s 800w, %s %dw" sizes="%s"' % (src_.replace('.webp', '-800.webp'), src_, big_w, sizes)
+        tag = tag[:-1] + extra + '>'
+        # the hero picture loads first; everything else waits until it is near the screen
+        if n[0] == 1:
             return tag.replace('<img ', '<img fetchpriority="high" ', 1)
-        if n[0] <= 2:
+        if n[0] == 2:
             return tag
         return tag.replace('<img ', '<img loading="lazy" decoding="async" ', 1)
-    body = re.sub(r'<img [^>]*>', load, body)
-    return body
+    return re.sub(r'<img [^>]*>', img, body)
+
+
+def accent(body, lang):
+    """Colour the closing words of each page's main heading (tr.ACCENT lists them per language)."""
+    i = (['en'] + tr.LANGS).index(lang)
+
+    def h1(m):
+        text = m.group(2)
+        for row in tr.ACCENT:
+            a = row[i]
+            if lang == 'zh':
+                a = a.replace('你', '您')
+            if text.endswith(a):
+                return '%s%s<span style="color: #FFD60A">%s</span>%s' % (m.group(1), text[:-len(a)], a, m.group(3))
+        return m.group(0)
+    return re.sub(r'(<h1[^>]*>)([^<]+)(</h1>)', h1, body)
 
 
 def localize(body, lang, fname):
@@ -201,7 +136,7 @@ def localize(body, lang, fname):
     # links between pages
     def link(m):
         st, label = m.group(1) or '', m.group(2)
-        cur = ' aria-current="page"' if 'C6F432' in st else ''
+        cur = ' aria-current="page"' if 'FFD60A' in st else ''
         href = NAV[label]
         if not href.startswith(('#', '/')):
             href = url(lang, href)
@@ -209,8 +144,7 @@ def localize(body, lang, fname):
         return '<a href="%s"%s%s%s>%s</a>' % (href, hl, st, cur, label)
     body = re.sub(r'<span( style="[^"]*")?>(Our Games|Advertising|Partnerships|Contact|Privacy)</span>', link, body)
     body = body.replace('href="advertising.html"', 'href="%s"' % url(lang, 'advertising.html'))
-    body = re.sub(r'(<img src="/assets/images/mobile-soccer-logo-white.svg" alt="Mobile Soccer" style="display: block; height: 48px; width: auto">)',
-                  r'<a href="%s">\1</a>' % url(lang, 'index.html'), body, count=1)
+    body = body.replace('href="index.html"', 'href="%s"' % url(lang, 'index.html'))
     # language menu at the end of the main menu
     items = ''.join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (
         url(k, fname), v[1], v[1], ' aria-current="true"' if k == lang else '', v[5]) for k, v in LANGS.items())
@@ -218,7 +152,7 @@ def localize(body, lang, fname):
             '<div class="lang-menu">%s</div></details>') % (LANGS[lang][4], items)
     body = re.sub(r'(<div class="nav-links"[^>]*>.*?)(</div>)', lambda m: m.group(1) + menu + m.group(2), body, count=1, flags=re.S)
     if lang == 'en':
-        return body
+        return accent(body, 'en')
 
     # translate text between tags and alt / aria-label text
     def text(m):
@@ -231,7 +165,7 @@ def localize(body, lang, fname):
     body = re.sub(r'(alt|aria-label)="([^"]+)"', lambda m: '%s="%s"' % (m.group(1), t.get(m.group(2), m.group(2))), body)
     if lang == 'ar':  # keep figures such as +8 and 150+ the right way round in right-to-left text
         body = re.sub(r'>([+\-]?\d[\d.,]*[%+KM]?)<', r'><bdi dir="ltr">\1</bdi><', body)
-    return body
+    return accent(body, lang)
 
 
 def head(lang, fname, title, desc, body_extra=''):
@@ -242,12 +176,12 @@ def head(lang, fname, title, desc, body_extra=''):
     alts = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (v[1], SITE, url(k, fname)) for k, v in LANGS.items())
     alts += '<link rel="alternate" hreflang="x-default" href="%s%s">\n' % (SITE, url('en', fname))
     ogalt = ''.join('<meta property="og:locale:alternate" content="%s">\n' % v[2] for k, v in LANGS.items() if k != lang)
-    pre = ['unbounded-latin-800-normal.woff2', 'inter-latin-400-normal.woff2']
+    pre = ['barlow-condensed-latin-700-normal.woff2', 'barlow-latin-400-normal.woff2']
     if lang == 'ar':
         pre = ['noto-kufi-arabic-arabic-600-normal.woff2', 'noto-kufi-arabic-arabic-400-normal.woff2']
     preload = ''.join('<link rel="preload" href="/assets/fonts/%s" as="font" type="font/woff2" crossorigin>\n' % f for f in pre)
     if fname == 'index.html':
-        preload += '<link rel="preload" as="image" href="/assets/images/home-hero-penalty.webp" imagesrcset="/assets/images/home-hero-penalty-800.webp 800w, /assets/images/home-hero-penalty.webp 1600w" imagesizes="(max-width: 900px) 100vw, 760px" fetchpriority="high">\n'
+        preload += '<link rel="preload" as="image" href="/assets/images/goal-celebration-pitchside-boards.webp" imagesrcset="/assets/images/goal-celebration-pitchside-boards-800.webp 800w, /assets/images/goal-celebration-pitchside-boards.webp 1920w" imagesizes="100vw" fetchpriority="high">\n'
     # Structured data on every page: who we are, what the site is, what this page is, and
     # (on the games page) Football League 2027 as a product of the organization.
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Mobile Soccer Media", "alternateName": ["Mobile Soccer", "Mobile Soccer Pte. Ltd."],
@@ -289,7 +223,7 @@ def head(lang, fname, title, desc, body_extra=''):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}">
 {alts}<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0B1730">
+<meta name="theme-color" content="#0A0A0C">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
@@ -348,14 +282,14 @@ def build_privacy():
     main = re.search(r'<main[^>]*>(.*?)</main>', old, re.S).group(1)
     main = re.sub(r'\s*<p style="margin-top:48px">.*?</p>', '', main, flags=re.S)
     g = localize(convert('OurGames.dc.html'), 'en', 'index.html')
-    hdr = re.search(r'<div class="px hdr".*?</details></div>\n</div>\n', g, re.S).group(0)
-    hdr = hdr.replace(' style="color: #C6F432" aria-current="page"', '')
-    foot = re.search(r'<div class="px row foot".*?\n</div>\n', g, re.S).group(0)
+    hdr = re.search(r'<div class="hdr".*?</details></div>\n</div>\n', g, re.S).group(0)
+    hdr = hdr.replace(' style="color: #FFD60A" aria-current="page"', ' style="color: #FFFFFF"')
+    foot = re.search(r'<div class="foot".*?\n</div>\n', g, re.S).group(0)
     hdr = hdr.replace('href="#contact"', 'href="mailto:jqiang@mobilesoccer.net"')
     foot = foot.replace('href="#contact"', 'href="mailto:jqiang@mobilesoccer.net"')
     foot = foot.replace('<a href="/privacy.html">Privacy</a>', '<a href="/privacy.html" aria-current="page">Privacy</a>')
     body = ('<main class="page" id="main">\n' + hdr +
-            '<div class="px legal" style="padding: 40px 80px 80px; max-width: 760px">' + main +
+            '<div class="legal" style="padding: 40px 5% 80px; max-width: 760px">' + main +
             '<p><a href="#" data-cookie-settings>Cookie settings</a></p></div>\n' + foot + '</main>')
     h = head('en', 'privacy.html', 'Privacy policy | Mobile Soccer Media',
              'Privacy policy for Mobile Soccer Media. Learn how we collect, use, and protect personal information.')
@@ -367,15 +301,15 @@ def build_privacy():
 
 def build_404():
     g = localize(convert('OurGames.dc.html'), 'en', 'index.html')
-    hdr = re.search(r'<div class="px hdr".*?</details></div>\n</div>\n', g, re.S).group(0)
-    hdr = hdr.replace(' style="color: #C6F432" aria-current="page"', '').replace('href="#contact"', 'href="mailto:jqiang@mobilesoccer.net"')
-    links = ''.join('<a class="ab" href="%s" hreflang="%s" lang="%s" style="color: #FFFFFF; text-decoration: none; font-family: var(--fh); font-weight: 600; font-size: 18px">%s</a>' % (
+    hdr = re.search(r'<div class="hdr".*?</details></div>\n</div>\n', g, re.S).group(0)
+    hdr = hdr.replace(' style="color: #FFD60A" aria-current="page"', ' style="color: #FFFFFF"').replace('href="#contact"', 'href="mailto:jqiang@mobilesoccer.net"')
+    links = ''.join('<a class="ab" href="%s" hreflang="%s" lang="%s" style="color: #FFFFFF; text-decoration: none; font-family: var(--fh); font-weight: 600; font-size: 22px">%s</a>' % (
         v[0], v[1], v[1], v[5]) for k, v in LANGS.items())
     body = ('<main class="page" id="main">\n' + hdr +
-            '<div class="px" style="padding: 80px 80px 120px; display: flex; flex-direction: column; gap: 20px">'
-            '<p style="margin: 0; font-size: 15px; font-weight: 600; color: #FF5A5F">404</p>'
-            '<h1 class="f56" style="margin: 0; font-family: var(--fh); font-weight: 600; font-size: 56px; line-height: 1.05">Offside. This page isn&#8217;t here.</h1>'
-            '<p style="margin: 0; color: #C3CCDC">Head back to the home page in your language:</p>'
+            '<div style="padding: 80px 5% 120px; display: flex; flex-direction: column; gap: 20px">'
+            '<p style="margin: 0; align-self: flex-start; background: #FFD60A; color: #0A0A0C; padding: 6px 12px; font-family: var(--fh); font-weight: 600; font-size: 18px">404</p>'
+            '<h1 style="margin: 0; font-family: var(--fh); font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 1">Offside. This page isn&#8217;t here.</h1>'
+            '<p style="margin: 0; color: #D0D0D6">Head back to the home page in your language:</p>'
             '<div style="display: flex; flex-wrap: wrap; gap: 12px 28px">' + links + '</div></div>\n</main>')
     h = head('en', '404.html', 'Page not found | Mobile Soccer Media', 'This page could not be found.')
     h = re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n', '', h).replace('index,follow', 'noindex')

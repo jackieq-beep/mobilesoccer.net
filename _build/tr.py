@@ -252,11 +252,28 @@ ROWS = [
 ("A branded Player of the Match screen inside Football League", "Football League内のブランド付きマン・オブ・ザ・マッチ画面", "Football League 中带品牌的全场最佳球员画面", "Pantalla de Jugador del partido con marca dentro de Football League", "Tela de Craque da partida com marca dentro do Football League", "شاشة أفضل لاعب في المباراة تحمل علامة تجارية داخل Football League"),
 ("A live Football League match with branded boards around the pitch and a stadium screen", "ピッチを囲むブランド看板とスタジアムスクリーンがあるFootball Leagueの試合中の場面", "Football League 比赛进行中，球场四周是品牌广告牌和球场大屏", "Un partido de Football League en juego, con vallas de marca alrededor de la cancha y una pantalla del estadio", "Uma partida do Football League em andamento, com placas de marca ao redor do campo e um telão do estádio", "مباراة جارية في Football League مع لوحات العلامات التجارية حول الملعب وشاشة الملعب"),
 ("Inside a Football League stadium, with Football League branding around the stands", "Football Leagueのブランドがスタンドを囲むFootball Leagueのスタジアム内部", "Football League 球场内部，看台四周是 Football League 品牌标识", "Dentro de un estadio de Football League, con la marca Football League alrededor de las tribunas", "Dentro de um estádio do Football League, com a marca Football League ao redor das arquibancadas", "داخل ملعب Football League، مع علامة Football League حول المدرجات"),
+# ---- Our games: where brands appear
+("Match intro and line-up", "試合前の入場とスタメン紹介", "赛前开场与首发阵容", "Presentación del partido y alineación", "Abertura da partida e escalação", "مقدمة المباراة والتشكيلة"),
+("Scoreboard overlay", "スコアボード表示", "比分牌叠加", "Marcador en pantalla", "Placar na tela", "لوحة النتيجة على الشاشة"),
+("Team photo", "チーム集合写真", "球队合影", "Foto del equipo", "Foto do time", "صورة الفريق"),
+("Match results", "試合結果", "比赛结果", "Resultados del partido", "Resultados da partida", "نتائج المباراة"),
+("For longer partnerships", "長期パートナーシップ向け", "长期合作", "Para alianzas más largas", "Para parcerias mais longas", "للشراكات الأطول"),
+("For standard buys", "通常の広告枠", "标准投放", "Para compras estándar", "Para compras padrão", "للشراء القياسي"),
+("Stadium naming, branded tournaments and rewards.", "スタジアム命名権、ブランドトーナメント、リワード。", "球场冠名、品牌锦标赛与奖励。", "Nombre del estadio, torneos de marca y recompensas.", "Naming rights de estádio, torneios de marca e recompensas.", "تسمية الملعب والبطولات والمكافآت التي تحمل علامتك التجارية."),
+("Banners, interstitials and rewarded video.", "バナー、インタースティシャル、リワード動画。", "横幅、插屏和激励视频。", "Banners, intersticiales y video recompensado.", "Banners, intersticiais e vídeo recompensado.", "اللافتات والإعلانات البينية والفيديو بمكافأة."),
 # ---- 404
 ("Page not found | Mobile Soccer Media", "ページが見つかりません | Mobile Soccer Media", "页面未找到 | Mobile Soccer Media", "Página no encontrada | Mobile Soccer Media", "Página não encontrada | Mobile Soccer Media", "الصفحة غير موجودة | Mobile Soccer Media"),
 ]
 
 LANGS = ['ja', 'zh', 'es', 'pt', 'ar']
+
+# The closing words of each page's main heading, shown in the accent colour: en, ja, zh, es, pt, ar
+ACCENT = [
+    ("football fans.", "サッカーファンとブランドをつなぐ。", "足球迷。", "aficionados al fútbol.", "fãs de futebol.", "عشاق كرة القدم."),
+    ("plays here.", "ここでプレーする。", "在这里踢球。", "juega aquí.", "joga aqui.", "يلعب هنا."),
+    ("Not served as ads.", "プレイヤーが夢中になる瞬間としてデザインする。", "而是设计让玩家投入的时刻。", "No servidos como anuncios.", "Não exibidos como anúncios.", "لا كإعلانات عابرة."),
+    ("Greater possibilities.", "可能性が広がる。", "更多可能。", "Más posibilidades.", "Mais possibilidades.", "إمكانات أكبر."),
+]
 
 # Numbers written the local way (Japanese and Chinese count in 万 and 億/亿)
 NUM = {

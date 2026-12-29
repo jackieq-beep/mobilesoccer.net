@@ -81,7 +81,7 @@ def convert(src):
         body = body.replace(a, b)
     # `inset: 0` is not understood by older Safari: spell it out
     body = body.replace('inset: 0', 'top: 0; right: 0; bottom: 0; left: 0')
-    body = re.sub(r'^<div style="background: #0A0A0C;[^"]*">', '<main class="page" id="main">', body)
+    body = re.sub(r'^<div style="background: #1A1040;[^"]*">', '<main class="page" id="main">', body)
     assert body.startswith('<main'), src
     body = body[:body.rfind('</div>')] + '</main>'
     n = [0]
@@ -124,7 +124,7 @@ def accent(body, lang):
             if lang == 'zh':
                 a = a.replace('你', '您')
             if text.endswith(a):
-                return '%s%s<span style="display: inline-block; text-wrap: balance; color: #FFD60A">%s</span>%s' % (m.group(1), text[:-len(a)], a, m.group(3))
+                return '%s%s<span style="display: inline-block; text-wrap: balance; color: #5CF2C1">%s</span>%s' % (m.group(1), text[:-len(a)], a, m.group(3))
         return m.group(0)
     return re.sub(r'(<h1[^>]*>)([^<]+)(</h1>)', h1, body)
 
@@ -136,7 +136,7 @@ def localize(body, lang, fname):
     # links between pages
     def link(m):
         st, label = m.group(1) or '', m.group(2)
-        cur = ' aria-current="page"' if 'FFD60A' in st else ''
+        cur = ' aria-current="page"' if '5CF2C1' in st else ''
         href = NAV[label]
         if not href.startswith(('#', '/')):
             href = url(lang, href)
@@ -223,7 +223,7 @@ def head(lang, fname, title, desc, body_extra=''):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}">
 {alts}<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0A0A0C">
+<meta name="theme-color" content="#1A1040">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
@@ -283,7 +283,7 @@ def build_privacy():
     main = re.sub(r'\s*<p style="margin-top:48px">.*?</p>', '', main, flags=re.S)
     g = localize(convert('OurGames.dc.html'), 'en', 'index.html')
     hdr = re.search(r'<div class="hdr".*?</details></div>\n</div>\n', g, re.S).group(0)
-    hdr = hdr.replace(' style="color: #FFD60A" aria-current="page"', ' style="color: #FFFFFF"')
+    hdr = hdr.replace(' style="color: #5CF2C1" aria-current="page"', ' style="color: #FFFFFF"')
     foot = re.search(r'<div class="foot".*?\n</div>\n', g, re.S).group(0)
     hdr = hdr.replace('href="#contact"', 'href="mailto:jqiang@mobilesoccer.net"')
     foot = foot.replace('href="#contact"', 'href="mailto:jqiang@mobilesoccer.net"')
@@ -302,14 +302,14 @@ def build_privacy():
 def build_404():
     g = localize(convert('OurGames.dc.html'), 'en', 'index.html')
     hdr = re.search(r'<div class="hdr".*?</details></div>\n</div>\n', g, re.S).group(0)
-    hdr = hdr.replace(' style="color: #FFD60A" aria-current="page"', ' style="color: #FFFFFF"').replace('href="#contact"', 'href="mailto:jqiang@mobilesoccer.net"')
+    hdr = hdr.replace(' style="color: #5CF2C1" aria-current="page"', ' style="color: #FFFFFF"').replace('href="#contact"', 'href="mailto:jqiang@mobilesoccer.net"')
     links = ''.join('<a class="ab" href="%s" hreflang="%s" lang="%s" style="color: #FFFFFF; text-decoration: none; font-family: var(--fh); font-weight: 600; font-size: 22px">%s</a>' % (
         v[0], v[1], v[1], v[5]) for k, v in LANGS.items())
     body = ('<main class="page" id="main">\n' + hdr +
             '<div style="padding: 80px max(5%, calc(50% - 590px)) 120px; display: flex; flex-direction: column; gap: 20px">'
-            '<p style="margin: 0; align-self: flex-start; background: #FFD60A; color: #0A0A0C; padding: 6px 12px; font-family: var(--fh); font-weight: 600; font-size: 18px">404</p>'
+            '<p style="margin: 0; align-self: flex-start; background: #FF7A3D; color: #1A1040; padding: 6px 12px; font-family: var(--fh); font-weight: 600; font-size: 18px">404</p>'
             '<h1 style="margin: 0; font-family: var(--fh); font-weight: 700; font-size: clamp(40px, 6vw, 72px); line-height: 1">Offside. This page isn&#8217;t here.</h1>'
-            '<p style="margin: 0; color: #D0D0D6">Head back to the home page in your language:</p>'
+            '<p style="margin: 0; color: #DCD6F5">Head back to the home page in your language:</p>'
             '<div style="display: flex; flex-wrap: wrap; gap: 12px 28px">' + links + '</div></div>\n</main>')
     h = head('en', '404.html', 'Page not found | Mobile Soccer Media', 'This page could not be found.')
     h = re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n', '', h).replace('index,follow', 'noindex')

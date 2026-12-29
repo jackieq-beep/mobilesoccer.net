@@ -164,7 +164,7 @@ ROWS = [
 ("Seen on the boards. Played in the challenge. Worn on the kit.", "看板で見て、チャレンジで遊んで、ユニフォームで着る。", "在广告牌上看到，在挑战中玩到，穿在球衣上。", "Vista en las vallas. Jugada en el desafío. Llevada en la camiseta.", "Vista nas placas. Jogada no desafio. Vestida no uniforme.", "على اللوحات. في التحدي. على القميص."),
 ("ZORVA is an example brand, shown here to illustrate the placements.", "ZORVAは掲出イメージを示すための架空のブランドです。", "ZORVA 为示例品牌，仅用于展示广告位效果。", "ZORVA es una marca de ejemplo, utilizada aquí para ilustrar los emplazamientos.", "ZORVA é uma marca fictícia, usada aqui para ilustrar as inserções.", "ZORVA علامة تجارية افتراضية تُستخدم هنا لتوضيح المواضع الإعلانية."),
 ("Pitchside boards", "ピッチサイド看板", "场边广告牌", "Vallas junto a la cancha", "Placas à beira do campo", "لوحات جانب الملعب"),
-("A branded challenge", "ブランドチャレンジ", "品牌挑战", "Un desafío de marca", "Um desafio de marca", "تحدٍّ يحمل علامتك"),
+("Branded challenge", "ブランドチャレンジ", "品牌挑战", "Desafío de marca", "Desafio de marca", "تحدٍّ يحمل علامتك"),
 ("Branded gameplay", "ブランドのゲームプレイ", "品牌玩法", "Juego con tu marca", "Gameplay com a sua marca", "لعب يحمل علامتك"),
 ("Sponsored kits", "スポンサーユニフォーム", "赞助球衣", "Uniformes patrocinados", "Uniformes patrocinados", "أطقم مموَّلة"),
 ("Always-on", "常時掲出", "长期在线", "Siempre activa", "Sempre ativa", "حضور دائم"),
